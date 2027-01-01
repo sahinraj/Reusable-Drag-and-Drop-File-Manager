@@ -5,6 +5,7 @@
 //  Created by sahin raj on 12/7/24.
 //
 import SwiftUI
+import UniformTypeIdentifiers
 
 struct FileModel: Identifiable, Hashable {
     let id = UUID()
@@ -21,9 +22,10 @@ struct FileModel: Identifiable, Hashable {
 
     // Determine file type for filtering
     var fileType: String {
-        if type.starts(with: "image") {
+        guard let contentType = UTType(type) else { return "Other" }
+        if contentType.conforms(to: .image) {
             return "Image"
-        } else if type.starts(with: "text") || type.starts(with: "application") {
+        } else if contentType.conforms(to: .text) || contentType.conforms(to: .pdf) || contentType.conforms(to: .compositeContent) {
             return "Document"
         } else {
             return "Other"
